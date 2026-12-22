@@ -1,6 +1,8 @@
 # 🎬 Netflix & Disney+ 合租管理与验证码风控 Telegram 机器人
 
-> 纯 Python 3 标准库实现（**零第三方 pip 依赖**、SQLite 单文件持久化、常驻内存约 20MB），内置**中文交互式配置向导**与**新手零基础保姆级中文教程**，几分钟即可在自己的服务器上线！
+> 纯 Python 3 标准库实现（**零第三方 pip 依赖**、SQLite 单文件持久化、常驻内存约 20MB），内置**中文交互式配置向导**与**中英双语新手保姆级部署教程**，几分钟即可在自己的服务器上线！
+
+**🇨🇳 简体中文** | [🇺🇸 English](README.en.md)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/依赖-纯标准库零pip依赖-2EA44F)
@@ -8,8 +10,9 @@
 ![Docker](https://img.shields.io/badge/Docker-一键部署-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
-> **📖 零基础小白强烈推荐先看这份手把手中文图文步骤手册：**
-> 👉 **[《新手小白零基础保姆级部署与使用教程》](docs/小白保姆级部署教程.md)**（从注册机器人、关闭隐私模式、获取 GMX/Gmail/iCloud/QQ 邮箱专用密码，到一条命令启动中文配置向导，全程**不用学 Linux、不用手改配置文件**！）
+> **📖 零基础小白强烈推荐先看手把手教程：**
+> - 🇨🇳 **[《新手小白零基础保姆级部署与使用教程》](docs/小白保姆级部署教程.md)**（全程不用懂 Linux、不用手改配置文件！）
+> - 🇺🇸 **[Step-by-Step Beginner Deployment Guide (English)](docs/BEGINNER_GUIDE.md)**
 
 > **⚠️ 合规与免责声明 / Disclaimer**
 >
@@ -234,12 +237,6 @@ python3 tests/test_bot.py
 ```
 
 > 如需在 Fork 后启用 GitHub Actions 自动测试，可将 [docs/github-actions-ci.yml](docs/github-actions-ci.yml) 复制到 `.github/workflows/ci.yml`。
-
-<details>
-<summary><b>English Summary</b></summary>
-
-A self-hosted, zero-dependency Python 3 Telegram bot for managing Netflix (multi-group) and Disney+ family/group subscriptions via IMAP + SQLite. Features include automatic Netflix temporary/sign-in code forwarding, owner-only routing for household update & security alerts, Disney+ real-name `/code` claiming with MyDisney account-takeover OTP hard-blocking & region auditing, live-updating pinned renewal notices, grace periods, an interactive setup wizard (`configure.sh`), Docker Compose support, and one-click payment screenshot approval.
-</details>
 
 ---
 
