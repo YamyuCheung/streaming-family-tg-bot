@@ -9,6 +9,7 @@
 ![Storage](https://img.shields.io/badge/数据库-SQLite3-003B57?logo=sqlite&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-一键部署-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-请我喝杯咖啡-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/yamyucheung)
 
 > **📖 零基础小白强烈推荐先看手把手教程：**
 > - 🇨🇳 **[《新手小白零基础保姆级部署与使用教程》](docs/小白保姆级部署教程.md)**（全程不用懂 Linux、不用手改配置文件！）
@@ -237,6 +238,14 @@ python3 tests/test_bot.py
 ```
 
 > 如需在 Fork 后启用 GitHub Actions 自动测试，可将 [docs/github-actions-ci.yml](docs/github-actions-ci.yml) 复制到 `.github/workflows/ci.yml`。
+
+---
+
+## 支持本项目
+
+如果这个机器人帮你省下了不少时间，欢迎请作者喝杯咖啡支持持续维护！
+
+[![在 Ko-fi 支持作者](https://img.shields.io/badge/Ko--fi-请作者喝杯咖啡-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/yamyucheung)
 
 ---
 

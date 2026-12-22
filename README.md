@@ -10,6 +10,7 @@
 ![Storage](https://img.shields.io/badge/Database-SQLite3-003B57?logo=sqlite&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Me-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/yamyucheung)
 
 > **🐣 New to Linux or self-hosting?**
 > Follow our zero-jargon walkthrough: 👉 **[Step-by-Step Beginner Deployment Guide (English)](docs/BEGINNER_GUIDE.md)** (or **[新手小白零基础保姆级部署教程](docs/小白保姆级部署教程.md)** in Chinese).
@@ -232,6 +233,14 @@ python3 tests/test_bot.py
 ```
 
 To enable GitHub Actions CI on your fork, copy [docs/github-actions-ci.yml](docs/github-actions-ci.yml) to `.github/workflows/ci.yml`.
+
+---
+
+## Support This Project
+
+If this bot saved you time managing your family subscription, consider buying me a coffee!
+
+[![Support me on Ko-fi](https://img.shields.io/badge/Support%20me%20on-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/yamyucheung)
 
 ---
 
