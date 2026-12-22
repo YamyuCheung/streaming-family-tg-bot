@@ -33,6 +33,9 @@ install -d -m 755 "${APP_DIR}" "${DATA_DIR}"
 install -d -m 700 "${CONF_DIR}"
 install -m 755 "${SCRIPT_DIR}/bot.py" "${APP_DIR}/bot.py"
 install -m 755 "${SCRIPT_DIR}/carpool.py" "${APP_DIR}/carpool.py"
+if [[ -f "${SCRIPT_DIR}/configure.sh" ]]; then
+  install -m 755 "${SCRIPT_DIR}/configure.sh" "${APP_DIR}/configure.sh"
+fi
 
 echo "==> [3/4] 初始化配置模板..."
 if [[ ! -f "${CONF_DIR}/env" ]]; then
@@ -52,12 +55,19 @@ systemctl enable netflix-tg-bot.service
 
 echo ""
 echo "================================================================="
-echo "安装完成！接下来只需 3 步即可上线："
-echo "1. 编辑配置文件，填入 TG_BOT_TOKEN、TG_OWNER_CHAT_ID 与邮箱 IMAP："
-echo "   nano ${CONF_DIR}/env"
-echo "2. （可选）放一张你的收款二维码图片到："
-echo "   ${DATA_DIR}/pay_qr.jpg"
-echo "3. 启动服务并查看日志："
-echo "   systemctl restart netflix-tg-bot"
-echo "   journalctl -u netflix-tg-bot -f"
+echo "安装完成！不会编辑配置文件？可以直接运行中文配置向导："
+echo "   sudo bash ${APP_DIR}/configure.sh"
+echo ""
+echo "或手动编辑配置并启动："
+echo "1. nano ${CONF_DIR}/env"
+echo "2. （可选）放收款二维码到 ${DATA_DIR}/pay_qr.jpg"
+echo "3. systemctl restart netflix-tg-bot && journalctl -u netflix-tg-bot -f"
 echo "================================================================="
+
+if [[ -t 0 && "${NONINTERACTIVE:-0}" != "1" && -x "${APP_DIR}/configure.sh" ]]; then
+  echo ""
+  read -r -p "是否现在直接进入【新手中文配置向导】填入 Token 和邮箱？[Y/n]: " run_wiz
+  if [[ -z "$run_wiz" || "$run_wiz" =~ ^[Yy]$ ]]; then
+    bash "${APP_DIR}/configure.sh"
+  fi
+fi

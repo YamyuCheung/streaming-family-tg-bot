@@ -25,7 +25,7 @@ jobs:
       - name: Syntax check & JSON validation
         run: |
           python3 -m py_compile bot.py carpool.py tests/test_bot.py
-          bash -n install.sh
+          bash -n install.sh configure.sh
           python3 -c "import json; d = json.load(open('cars_init.example.json', encoding='utf-8')); assert isinstance(d.get('cars'), list) and len(d['cars']) >= 1"
 
       - name: Run offline test suite
