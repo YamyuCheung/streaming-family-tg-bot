@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Syntax check & JSON validation
+        run: |
+          python3 -m py_compile bot.py carpool.py tests/test_bot.py
+          bash -n install.sh
+          python3 -c "import json; d = json.load(open('cars_init.example.json', encoding='utf-8')); assert isinstance(d.get('cars'), list) and len(d['cars']) >= 1"
+
+      - name: Run offline test suite
+        run: python3 tests/test_bot.py
+
+      - name: Ensure no secret/runtime files committed
+        run: |
+          for forbidden in .env env cars_init.json state.json carpool.db pay_qr.jpg; do
+            if [ -e "$forbidden" ]; then
+              echo "ERROR: Forbidden runtime/secret file committed: $forbidden"
+              exit 1
+            fi
+          done

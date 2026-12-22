@@ -1,0 +1,16 @@
+[Unit]
+Description=Netflix & Disney+ Carpool Management & OTP Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/netflix-tg-bot
+Environment=BOT_ENV_PATH=/etc/netflix-tg-bot/env
+Environment=BOT_DATA_DIR=/var/lib/netflix-tg-bot
+ExecStart=/usr/bin/python3 -u /opt/netflix-tg-bot/bot.py
+Restart=on-failure
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target

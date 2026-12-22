@@ -1,0 +1,25 @@
+services:
+  streaming-bot:
+    build:
+      context: .
+      args:
+        # 设为 1 可在镜像中内置 Tesseract OCR + Pillow（仅启用支付宝截图自动验真时需要）
+        INSTALL_OCR: "0"
+    container_name: streaming-family-tg-bot
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai
+      - BOT_ENV_PATH=/app/config/env
+      - BOT_DATA_DIR=/app/data
+    volumes:
+      # 1. 挂载配置文件（先执行 cp env.example env 并编辑）
+      - ./env:/app/config/env:ro
+      # 2. 持久化 SQLite 数据库、state.json 以及可选的 pay_qr.jpg / pay_example.jpg
+      - ./data:/app/data
+      # 3. （可选）首次启动批量初始化多车与车位时，取消下面一行注释：
+      # - ./cars_init.json:/app/config/cars_init.json:ro
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

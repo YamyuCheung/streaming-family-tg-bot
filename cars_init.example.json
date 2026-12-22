@@ -1,0 +1,70 @@
+{
+  "cars": [
+    {
+      "car_id": 1,
+      "name": "1号车 · Netflix合租",
+      "group_title": "Netflix 合租 1 群",
+      "group_chat_id": null,
+      "netflix_email": "car1@example.com",
+      "quarter_price": 55,
+      "promo_price": 0,
+      "promo_cutoff_expire": "",
+      "grace_days": 3,
+      "pay_info": "季付 55 元/季（3个月），扫码付款后请将付款截图发到本群或私聊机器人，确认后自动顺延有效期。",
+      "auto_kick_enabled": 1,
+      "imap_channel": "car1",
+      "seats": [
+        {
+          "seat_no": 1,
+          "profile_name": "车主",
+          "pin": "",
+          "tg_username": "",
+          "tg_name_hint": "",
+          "expire_date": "2099-12-31",
+          "status": "owner",
+          "note": "车主自用"
+        },
+        {
+          "seat_no": 2,
+          "profile_name": "车位 2",
+          "pin": "",
+          "tg_username": "member_a",
+          "tg_name_hint": "",
+          "expire_date": "2027-03-31",
+          "status": "active",
+          "note": ""
+        },
+        {
+          "seat_no": 3,
+          "profile_name": "车位 3",
+          "pin": "",
+          "tg_username": "",
+          "tg_name_hint": "无用户名车友的TG显示名",
+          "expire_date": "2027-03-31",
+          "status": "active",
+          "note": "无username车友可通过tg_name_hint自动识别"
+        },
+        {
+          "seat_no": 4,
+          "profile_name": "车位 4",
+          "pin": "",
+          "tg_username": "",
+          "tg_name_hint": "",
+          "expire_date": "",
+          "status": "vacant",
+          "note": "空位"
+        },
+        {
+          "seat_no": 5,
+          "profile_name": "车位 5",
+          "pin": "",
+          "tg_username": "",
+          "tg_name_hint": "",
+          "expire_date": "",
+          "status": "vacant",
+          "note": "空位"
+        }
+      ]
+    }
+  ]
+}

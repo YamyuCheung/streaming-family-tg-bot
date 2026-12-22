@@ -1,0 +1,16 @@
+.git
+.github
+.gitignore
+.env
+env
+cars_init.json
+data/
+tests/
+*.db
+state.json
+pay_qr.*
+pay_example.*
+__pycache__/
+*.pyc
+README.md
+LICENSE
